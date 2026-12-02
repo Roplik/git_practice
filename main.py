@@ -27,7 +27,8 @@ def add_new_student(name, grades_str):
     # Добавляет нового студента. Оценки передаются строкой через запятую (например: '4,5,3')
     try: 
         grades = [int(g.strip()) for g in grades_str.split(",")]
-        new_id = len(students_db) + 1
+        max_id = max([i["id"] for i in students_db])
+        new_id = max_id + 1
         new_student = {"id": new_id, "name": name, "grades": grades}
         students_db.append(new_student)
         print(f" Студент {name} успешно добавлен с ID {new_id}!")
