@@ -8,6 +8,10 @@ students_db = [
 
 def get_average_grade(student):
     # Считает средний балл студента
+    student["grades"] = list(map(int, student["grades"]))
+    if student["grades"] == []:
+        return 0
+    
     return sum(student["grades"]) / len(student["grades"])
 
 
