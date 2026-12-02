@@ -16,12 +16,16 @@ def get_average_grade(student):
 
 
 def find_student_by_id(student_id):
-    # Ищет студента по ID
+    # Исправление бага: приводим входной ID к целому числу
+    try:
+        student_id = int(student_id)
+    except ValueError:
+        return None
+        
     for student in students_db:
         if student["id"] == student_id:
             return student
     return None
-
 
 def add_new_student(name, grades_str):
     # Добавляет нового студента. Оценки передаются строкой через запятую (например: '4,5,3')
