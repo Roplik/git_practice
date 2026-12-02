@@ -34,6 +34,22 @@ def add_new_student(name, grades_str):
     except ValueError:
         print("Ошибка: оценки должны быть числами, разделенными запятыми")
 
+def delete_student(student_id):
+    # Удаляет студента по ID
+    try:
+        target_id = int(student_id)
+    except ValueError:
+        print("Ошибка: ID должен быть числом")
+        return
+    for student in students_db:
+        if student["id"] == target_id:
+            students_db.remove(student)
+            print(f"Студент {student['name']} (ID: {target_id}) успешно удален")
+            return
+
+    print("Студент с таким ID не найден")
+
+
 
 def print_report():
     # Выводит красивый отчет по всем студентам
@@ -49,7 +65,8 @@ def main():
         print("1. Показать отчет")
         print("2. Найти студента по ID")
         print("3. Добавить студента")
-        print("4. Выход")
+        print("4. Удалить студента по ID")
+        print("5. Выход")
 
         choice = input("Выберите действие: ")
 
@@ -67,6 +84,9 @@ def main():
             grades = input("Оценки через запятую (например: 4,5,3): ")
             add_new_student(name, grades)
         elif choice == "4":
+            sid = input("Введите ID студента для удаления: ")
+            delete_student(sid)
+        elif choice == "5":
             break
         else:
             print("Неверный пункт меню")
